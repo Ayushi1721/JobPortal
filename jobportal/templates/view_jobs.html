@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- TOP BAR -->
+    <div class="dashboard-topbar">
+        <a href="{% url 'home' %}" class="top-left-btn">← Back to Home</a>
+        <a href="{% url 'logout' %}" class="top-right-btn">Logout</a>
+    </div>
+
+    <!-- WATERMARK BACKGROUND -->
+    <div class="dashboard-bg">
+        {% for i in "1234567890123456789012345678901234567890" %}
+            <span>{{ request.user.first_name }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="dashboard-content">
+
+        <h2 class="page-title">
+            Welcome, {{ request.user.first_name }} 👋
+        </h2>
+
+        <div class="dashboard-cards">
+
+            <!-- VIEW REAL JOBS -->
+            <div class="dash-card">
+                <h3>Browse Jobs</h3>
+                <p>Explore available job openings and apply easily.</p>
+                <a href="{% url 'view_jobs' %}" class="dash-btn">View Jobs</a>
+            </div>
+
+            <!-- APPLICATIONS -->
+            <div class="dash-card">
+                <h3>Applied Jobs</h3>
+                <p>Track the status of your submitted applications.</p>
+                <a href="{% url 'applications' %}" class="dash-btn">View Applications</a>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="dash-card">
+                <h3>Profile</h3>
+                <p>Update your personal details and account information.</p>
+                <a href="{% url 'profile' %}" class="dash-btn">Edit Profile</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

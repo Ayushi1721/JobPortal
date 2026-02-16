@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="applications-page">
+
+    <!-- Back button -->
+    <div style="margin-bottom:15px;">
+        <a href="/dashboard/" class="back-btn">← Back to Dashboard</a>
+    </div>
+
+    <h2 class="page-title">My Applications</h2>
+
+    <div class="applications-container">
+
+        {% for app in apps %}
+        <div class="job-card">
+            <h3>{{ app.job.title }}</h3>
+
+            <p>
+                Status:
+                <span class="status {{ app.status|lower }}">
+                    {{ app.get_status_display }}
+                </span>
+            </p>
+
+            <!-- Status messages -->
+            {% if app.status == 'APPLIED' %}
+                <p class="status-msg">Your application has been submitted successfully.</p>
+
+            {% elif app.status == 'IN_REVIEW' %}
+                <p class="status-msg">Your application is currently under review.</p>
+
+            {% elif app.status == 'SHORTLISTED' %}
+                <p class="status-msg success">Good news! You have been shortlisted.</p>
+
+            {% elif app.status == 'ACCEPTED' %}
+                <p class="status-msg success">🎉 Congratulations! You have been selected.</p>
+
+            {% elif app.status == 'REJECTED' %}
+                <p class="status-msg danger">We’re sorry. Your application was not selected.</p>
+            {% endif %}
+        </div>
+
+        {% empty %}
+        <p style="text-align:center; margin-top:20px;">
+            You have not applied for any jobs yet.
+        </p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

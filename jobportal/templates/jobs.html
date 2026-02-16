@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="jobs-page">
+
+    <!-- Show Back Button Only If Logged In -->
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="back-dashboard-btn">
+            ← Back to Dashboard
+        </a>
+    {% endif %}
+
+    <h2 class="page-title">Explore Career Opportunities</h2>
+
+    <div class="jobs-container">
+
+        <div class="job-card">
+            <h3>Frontend Developer</h3>
+            <p>
+                Build modern, responsive and interactive user interfaces 
+                using HTML, CSS, JavaScript and frameworks like React.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Backend Developer</h3>
+            <p>
+                Develop powerful server-side applications using 
+                Django, APIs, databases and authentication systems.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Full Stack Developer</h3>
+            <p>
+                Work on both frontend and backend to create 
+                complete web applications from start to finish.
+            </p>
+        </div>
+
+        <div class="job-card">
+            <h3>Data Analyst</h3>
+            <p>
+                Analyze data, generate insights and help businesses 
+                make informed decisions using analytics tools.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Show Login/Register if not authenticated -->
+    {% if not request.user.is_authenticated %}
+<div class="top-auth-buttons">
+    <a href="{% url 'login' %}" class="auth-btn">Login</a>
+    <a href="{% url 'register' %}" class="auth-btn register-btn">Register</a>
+</div>
+{% endif %}
+
+
+</div>
+
+{% endblock %}

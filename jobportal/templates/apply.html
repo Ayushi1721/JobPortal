@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="apply-page">
+
+    <h2 class="page-title">Apply for Job</h2>
+
+    <div class="apply-form-container">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Upload Resume</label>
+            <input type="file" name="resume" required>
+
+            <button type="submit" class="apply-btn">Submit Application</button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

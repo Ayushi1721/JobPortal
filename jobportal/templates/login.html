@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="login-wrapper">
+
+    <!-- LEFT IMAGE -->
+    <div class="login-side-img">
+        <img src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg" alt="Left Image">
+    </div>
+
+    <!-- CENTER LOGIN FORM -->
+    <div class="login-form-container">
+        <form method="post">
+            {% csrf_token %}
+
+            {% if error %}
+                <p class="error-msg">{{ error }}</p>
+            {% endif %}
+
+            <h2 style="text-align:center; margin-bottom:15px;">Login</h2>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <p style="text-align:center; margin-top:10px;">
+                Don’t have an account?
+                <a href="/register/">Register here</a>
+            </p>
+
+            <a href="/" class="back-home-btn">← Back to Home</a>
+        </form>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="login-side-img">
+        <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg" alt="Right Image">
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Portal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">JobPortal</div>
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/jobs/">Jobs</a></li>
+        <li><a href="/login/">Login</a></li>
+        <li><a href="/register/" class="btn">Register</a></li>
+    </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 Job Portal | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
